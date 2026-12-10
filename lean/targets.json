@@ -24,6 +24,30 @@
           "value": "本题询问无权有向图能否实现大小为六的完整转移类。六是 Bose–Mesner 代数框架下允许的最大类大小。见证必须确定从源点出发的全部转移目标。"
         }
       },
+      "review": {
+        "boundary_cases": "The source binder excludes an empty vertex set. A time of zero is excluded, while a positive return includes the source. A class of size six requires at least six graph vertices and rules out an isolated source.",
+        "correspondence": {
+          "conclusion": "The source's complete set of destinations has cardinality exactly six. A positive return counts as a destination at the source.",
+          "correspondence": "A real orthogonal walk column with one entry of absolute value one has zero at every other entry. The target therefore uses exactly the column-state transfer criterion of the source.",
+          "definitions": "The real skew adjacency assigns +1 to the row-source arc entry and −1 to its transpose. The walk is the real exponential, acting on coordinate unit columns.",
+          "hypotheses": "The witness is a finite simple unweighted oriented graph, with a source vertex in its vertex set. Each destination can have its own strictly positive real transfer time and real sign.",
+          "reviewer": "site-review-Bn8p0yVAv8joNnIbwWbJwqSRFzuy-JxCyDHOGvYFWQM",
+          "scope": "The existential ranges over general orientations. The original paper's Cayley and Bose–Mesner assumptions are attached to its separate results. Song gives a later affirmative written answer.",
+          "source_statement": "The general size-six existence question is in Chan et al. Section 1, paragraph S1.p7.1, with the full positive-time class defined in S1.p3."
+        },
+        "dependencies": "Chan et al. Section 1 supplies the graph and transfer definitions. The real orthogonality of the matrix exponential gives the column criterion. The frozen Lean source imports Mathlib for the matrix exponential and finite-set operations.",
+        "domains": "A natural number gives a finite vertex set Fin n, the walk uses real times and a real square matrix, and the size is the natural-number cardinality of the filtered destination finset.",
+        "evidence": {
+          "audit_sha256": "8e669737bee54c5e432ab9df96c3b6e9a7f553fab465e2647a8e2a435c3bad16",
+          "owner_pull_request": 1,
+          "proposal_sha256": "db72981483876c7de5d2ba05dab97650e1da2795648b9574b881f2cd9fd67b46"
+        },
+        "nonvacuity": "Song Corollary 7.2 gives a connected unweighted oriented graph with 400 vertices and a complete class of size six. Its positive vertex period transfers the result to the original positive-time convention.",
+        "preparer": "site-publication-3a8fa92cc397f93cc801394a2e0d760f531a0029",
+        "reviewer": "site-review-Bn8p0yVAv8joNnIbwWbJwqSRFzuy-JxCyDHOGvYFWQM",
+        "source_sha256": "0934009bd0167796dc4679eeb1d2c90223197ff87ec50b33c6ed56a426e4e1c7",
+        "target_digest": "54ba3aea9e514b6de2d1cd21b5bf94d24b4f3b6a9e1ec1f635330de7635bd4a0"
+      },
       "source": {
         "authors": [
           "Ada Chan",
@@ -37,7 +61,7 @@
         "revision": "3a8fa92cc397f93cc801394a2e0d760f531a0029",
         "sha256": "0934009bd0167796dc4679eeb1d2c90223197ff87ec50b33c6ed56a426e4e1c7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "54ba3aea9e514b6de2d1cd21b5bf94d24b4f3b6a9e1ec1f635330de7635bd4a0"
     }
   }
