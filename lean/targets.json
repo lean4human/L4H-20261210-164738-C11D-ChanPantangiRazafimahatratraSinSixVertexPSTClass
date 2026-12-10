@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-164738-C11D-ChanPantangiRazafimahatratraSinSixVertexPSTClass",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a vertex $a$ in an oriented graph $X$, let\n$$\n\\mathcal S_a=\\bigl\\{b\\in V(X):\\ \\exists t>0,\\ \\exists\\lambda\\in\\{1,-1\\},\\ U_X(t)e_a=\\lambda e_b\\bigr\\},\n$$\nwhere $e_a$ and $e_b$ are coordinate unit columns. Does there exist a finite simple unweighted oriented graph $X$ and a vertex $a\\in V(X)$ such that $|\\mathcal S_a|=6$?",
+          "title": "A complete perfect state transfer class of exactly six vertices in an oriented graph",
+          "value": "The question asks whether an unweighted oriented graph can realize a complete class of size six, the largest class size permitted in the Bose–Mesner setting. A witness has to account for all destinations of the source."
+        },
+        "zh": {
+          "statement": "对有向图 $X$ 的顶点 $a$，令\n$$\n\\mathcal S_a=\\bigl\\{b\\in V(X):\\ \\exists t>0,\\ \\exists\\lambda\\in\\{1,-1\\},\\ U_X(t)e_a=\\lambda e_b\\bigr\\},\n$$\n其中 $e_a$ 和 $e_b$ 是坐标单位列向量。是否存在有限无权简单有向图 $X$ 和顶点 $a\\in V(X)$，使得 $|\\mathcal S_a|=6$？",
+          "title": "有向图中恰有六个顶点的完整完美态转移类",
+          "value": "本题询问无权有向图能否实现大小为六的完整转移类。六是 Bose–Mesner 代数框架下允许的最大类大小。见证必须确定从源点出发的全部转移目标。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ada Chan",
+          "Venkata Raghu Tej Pantangi",
+          "Andriaherimanana Sarobidy Razafimahatratra",
+          "Peter Sin"
+        ],
+        "locator": "arXiv:2510.09873v2, §1, “The general question of existence of an oriented graph with MST on a set of size 6 remains open.” The preceding definition in §1 fixes the positive-time class $\\mathcal S_a$.",
+        "path": "README.md",
+        "prior_credit": "Chan, Pantangi, Razafimahatratra and Sin pose the general existence question in §1 and prove the solvable-group exclusion for oriented normal Cayley graphs in Theorem 4.1. Xingkun Song answers the general question affirmatively in arXiv:2610.08333v1, Corollary 7.2, by constructing a 400-vertex connected unweighted oriented graph with a complete transfer class of size six.",
+        "revision": "3a8fa92cc397f93cc801394a2e0d760f531a0029",
+        "sha256": "0934009bd0167796dc4679eeb1d2c90223197ff87ec50b33c6ed56a426e4e1c7"
+      },
+      "state": "preparing",
+      "target_digest": "54ba3aea9e514b6de2d1cd21b5bf94d24b4f3b6a9e1ec1f635330de7635bd4a0"
+    }
+  }
 }
