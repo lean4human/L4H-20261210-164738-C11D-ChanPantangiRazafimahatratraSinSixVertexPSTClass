@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a finite simple unweighted oriented graph $X$ and a vertex $a\\in V(X)$ such that $|\\mathcal S_a|=6$?",
+      "id": "finite-oriented-witness",
+      "lean_fragment": "∃ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ) (a : Fin n),\n    SixVertexPST.IsOrientedAdjacency A ∧ (SixVertexPST.completeClass A a).card = 6",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An oriented graph has no loops and at most one directed arc on each unordered pair of vertices. Its real skew-adjacency matrix $A$ has $A_{xy}=1$ and $A_{yx}=-1$ for each arc $x\\to y$, with all other entries zero.",
+      "id": "skew-adjacency",
+      "lean_fragment": "(∀ x, A x x = 0) ∧ (∀ x y, A y x = -A x y) ∧\n    (∀ x y, A x y = 0 ∨ A x y = 1 ∨ A x y = -1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\mathcal S_a=\\bigl\\{b\\in V(X):\\ \\exists t>0,\\ \\exists\\lambda\\in\\{1,-1\\},\\ U_X(t)e_a=\\lambda e_b\\bigr\\},\n$$\nwhere $e_a$ and $e_b$ are coordinate unit columns.",
+      "id": "column-state-transfer",
+      "lean_fragment": "|(NormedSpace.exp (t • A)) b a| = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The time in the definition of $\\mathcal S_a$ can depend on $b$. The class includes every destination from $a$ at a strictly positive time, including $a$ itself when it returns at a positive time.",
+      "id": "complete-positive-time-class",
+      "lean_fragment": "Finset.univ.filter fun b =>\n    ∃ t : ℝ, 0 < t ∧ |(NormedSpace.exp (t • A)) b a| = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$|\\mathcal S_a|=6$",
+      "id": "class-cardinality",
+      "lean_fragment": "(SixVertexPST.completeClass A a).card = 6",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3a8fa92cc397f93cc801394a2e0d760f531a0029",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the existence of a finite simple unweighted orientation and a source with exactly six positive-time perfect state transfer destinations. Song supplies a connected example with 400 vertices and a positive source period.",
+      "credit": "Chan, Pantangi, Razafimahatratra and Sin pose the question in Section 1 of arXiv:2510.09873v2. Xingkun Song gives the affirmative written answer in arXiv:2610.08333v1, Corollary 7.2, first row and proof.",
+      "motivation": "Chan, Pantangi, Razafimahatratra and Sin ask whether an oriented graph can have a complete class of six vertices. Their solvable-group exclusion covers the normal oriented Cayley case.",
+      "statement": "For a vertex $a$ in an oriented graph $X$, let\n$$\n\\mathcal S_a=\\bigl\\{b\\in V(X):\\ \\exists t>0,\\ \\exists\\lambda\\in\\{1,-1\\},\\ U_X(t)e_a=\\lambda e_b\\bigr\\},\n$$\nwhere $e_a$ and $e_b$ are coordinate unit columns. Does there exist a finite simple unweighted oriented graph $X$ and a vertex $a\\in V(X)$ such that $|\\mathcal S_a|=6$?",
+      "title": "A complete perfect state transfer class of exactly six vertices in an oriented graph"
+    },
+    "zh": {
+      "contribution": "目标要求存在一个有限无权简单有向图及一个源点，而且源点在正时间的全部完美态转移目标恰有六个。Song 给出 400 顶点的连通见证，源点具有正周期。",
+      "credit": "问题出处是 Chan、Pantangi、Razafimahatratra 和 Sin 的 arXiv:2510.09873v2 第 1 节。Xingkun Song 在 arXiv:2610.08333v1 推论 7.2 第一行及其证明中给出肯定的书面解答。",
+      "motivation": "Chan、Pantangi、Razafimahatratra 和 Sin 询问一般有向图能否出现恰有六个顶点的完整转移类。原文的可解群排除结论适用于正规有向 Cayley 图。",
+      "statement": "对有向图 $X$ 的顶点 $a$，令\n$$\n\\mathcal S_a=\\bigl\\{b\\in V(X):\\ \\exists t>0,\\ \\exists\\lambda\\in\\{1,-1\\},\\ U_X(t)e_a=\\lambda e_b\\bigr\\},\n$$\n其中 $e_a$ 和 $e_b$ 是坐标单位列向量。是否存在有限无权简单有向图 $X$ 和顶点 $a\\in V(X)$，使得 $|\\mathcal S_a|=6$？",
+      "title": "有向图中恰有六个顶点的完整完美态转移类"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-164738-C11D-ChanPantangiRazafimahatratraSinSixVertexPSTClass",
+  "review_scope": {
+    "boundary_cases": "The source binder excludes an empty vertex set. A time of zero is excluded, while a positive return includes the source. A class of size six requires at least six graph vertices and rules out an isolated source.",
+    "correspondence": {
+      "conclusion": "The source's complete set of destinations has cardinality exactly six. A positive return counts as a destination at the source.",
+      "correspondence": "A real orthogonal walk column with one entry of absolute value one has zero at every other entry. The target therefore uses exactly the column-state transfer criterion of the source.",
+      "definitions": "The real skew adjacency assigns +1 to the row-source arc entry and −1 to its transpose. The walk is the real exponential, acting on coordinate unit columns.",
+      "hypotheses": "The witness is a finite simple unweighted oriented graph, with a source vertex in its vertex set. Each destination can have its own strictly positive real transfer time and real sign.",
+      "reviewer": "site-review-Bn8p0yVAv8joNnIbwWbJwqSRFzuy-JxCyDHOGvYFWQM",
+      "scope": "The existential ranges over general orientations. The original paper's Cayley and Bose–Mesner assumptions are attached to its separate results. Song gives a later affirmative written answer.",
+      "source_statement": "The general size-six existence question is in Chan et al. Section 1, paragraph S1.p7.1, with the full positive-time class defined in S1.p3."
+    },
+    "dependencies": "Chan et al. Section 1 supplies the graph and transfer definitions. The real orthogonality of the matrix exponential gives the column criterion. The frozen Lean source imports Mathlib for the matrix exponential and finite-set operations.",
+    "domains": "A natural number gives a finite vertex set Fin n, the walk uses real times and a real square matrix, and the size is the natural-number cardinality of the filtered destination finset.",
+    "nonvacuity": "Song Corollary 7.2 gives a connected unweighted oriented graph with 400 vertices and a complete class of size six. Its positive vertex period transfers the result to the original positive-time convention.",
+    "preparer": "site-publication-3a8fa92cc397f93cc801394a2e0d760f531a0029",
+    "reviewer": "site-review-Bn8p0yVAv8joNnIbwWbJwqSRFzuy-JxCyDHOGvYFWQM",
+    "source_sha256": "0934009bd0167796dc4679eeb1d2c90223197ff87ec50b33c6ed56a426e4e1c7",
+    "target_digest": "54ba3aea9e514b6de2d1cd21b5bf94d24b4f3b6a9e1ec1f635330de7635bd4a0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ada Chan",
+      "Venkata Raghu Tej Pantangi",
+      "Andriaherimanana Sarobidy Razafimahatratra",
+      "Peter Sin"
+    ],
+    "locator": "arXiv:2510.09873v2, §1, “The general question of existence of an oriented graph with MST on a set of size 6 remains open.” The preceding definition in §1 fixes the positive-time class $\\mathcal S_a$.",
+    "path": "README.md",
+    "prior_credit": "Chan, Pantangi, Razafimahatratra and Sin pose the general existence question in §1 and prove the solvable-group exclusion for oriented normal Cayley graphs in Theorem 4.1. Xingkun Song answers the general question affirmatively in arXiv:2610.08333v1, Corollary 7.2, by constructing a 400-vertex connected unweighted oriented graph with a complete transfer class of size six.",
+    "revision": "3a8fa92cc397f93cc801394a2e0d760f531a0029",
+    "sha256": "0934009bd0167796dc4679eeb1d2c90223197ff87ec50b33c6ed56a426e4e1c7"
+  },
+  "source_digest": "0934009bd0167796dc4679eeb1d2c90223197ff87ec50b33c6ed56a426e4e1c7",
+  "sources": {
+    "README.md": {
+      "sha256": "0934009bd0167796dc4679eeb1d2c90223197ff87ec50b33c6ed56a426e4e1c7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Matrix.Norms.Operator\n\n/-- The real skew-adjacency matrix of a finite simple unweighted oriented graph. -/\ndef SixVertexPST.IsOrientedAdjacency {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n  (∀ x, A x x = 0) ∧ (∀ x y, A y x = -A x y) ∧\n    (∀ x y, A x y = 0 ∨ A x y = 1 ∨ A x y = -1)\n\n/-- All destinations of positive-time perfect state transfer from a. -/\nnoncomputable def SixVertexPST.completeClass {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)\n    (a : Fin n) : Finset (Fin n) := by\n  classical\n  exact Finset.univ.filter fun b =>\n    ∃ t : ℝ, 0 < t ∧ |(NormedSpace.exp (t • A)) b a| = 1\n\n/-- Chan–Pantangi–Razafimahatratra–Sin, arXiv:2510.09873v2, Section 1. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ) (a : Fin n),\n    SixVertexPST.IsOrientedAdjacency A ∧ (SixVertexPST.completeClass A a).card = 6\n",
+    "state": "preparing",
+    "target_digest": "54ba3aea9e514b6de2d1cd21b5bf94d24b4f3b6a9e1ec1f635330de7635bd4a0"
+  },
+  "target_id": "proposition"
+}
