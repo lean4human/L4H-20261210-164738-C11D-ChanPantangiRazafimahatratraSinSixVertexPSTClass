@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fin 0 supplies no source. A size-six complete class forces at least six vertices. The existential ranges over graphs that may have additional vertices.",
+      "clause": "finite-oriented-witness",
+      "conclusion": "The asserted existence is affirmative and the witness must satisfy the exact six-destination cardinality predicate.",
+      "definitions": "A finite vertex set of size n can be relabeled by Fin n. The real matrix and its source index describe the labeled graph.",
+      "dependencies": "Relabeling graph vertices permutes rows, columns and basis vectors together, preserving the exponential transition and destination cardinality.",
+      "hypotheses": "The oriented-adjacency condition is required as a conjunct of the chosen witness. The source index must belong to the same finite vertex set.",
+      "nonvacuity": "Song's 400-vertex connected oriented example supplies a graph in the required domain. The class is at a specified source with a positive return period.",
+      "quantifiers": "The graph and its designated source are existentially quantified together. Labeling the graph vertices by Fin n preserves the joint choice.",
+      "scope_and_credit": "The proposal preserves Chan, Pantangi, Razafimahatratra and Sin's general question. Song supplies the later affirmative written answer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero adjacency matrix represents an edgeless graph. Opposite arcs are excluded by the simultaneous skew rule and the sign assigned to an arc.",
+      "clause": "skew-adjacency",
+      "conclusion": "The conditions describe exactly the matrices of finite simple unweighted orientations with no loops and at most one arc for each unordered pair.",
+      "definitions": "An arc from x to y is read from A x y = 1, with the entry A y x = −1. A zero pair represents the absence of an arc.",
+      "dependencies": "Chan et al. Section 1, paragraph S1.p1, gives the row-source definition. Lean uses real entries and interprets the three alternatives as exact equalities.",
+      "hypotheses": "The diagonal is zero, the transpose is the negative matrix, and every entry is zero, one, or minus one under the given adjacency convention.",
+      "nonvacuity": "An orientation on two distinct vertices with one directed arc already satisfies the matrix conditions and illustrates the signed-entry convention.",
+      "quantifiers": "The diagonal equation holds for each vertex. The skew rule and the entry-value alternatives hold for every ordered pair of vertices.",
+      "scope_and_credit": "This clause uses Chan et al.'s general oriented-graph convention. Theorem 4.1 studies an additional normal Cayley condition on a solvable group.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both signs pass the absolute-value condition. A real coordinate of smaller magnitude fails, including zero. The same test applies when a and b agree.",
+      "clause": "column-state-transfer",
+      "conclusion": "A tested entry of absolute value one forces every other coordinate of the column to vanish. The resulting column equals the target basis vector multiplied by its real sign.",
+      "definitions": "The walk is exp(tA), and applying it to the unit column at a selects column a. The test reads row b in that column.",
+      "dependencies": "The equivalence uses the real exponential identity for skew-symmetric matrices and the unit-column norm. Chan et al. Section 1, S1.p2, gives the dynamics and phases.",
+      "hypotheses": "For a real skew-symmetric adjacency and real t, the exponential is orthogonal, so its columns are real vectors of Euclidean norm one.",
+      "nonvacuity": "A real coordinate vector and its negative each have exactly one coordinate of absolute value one and give the two permissible phases.",
+      "quantifiers": "For fixed source a, target b and a transfer time t, the README phase is existential. Its two possible values correspond to a single absolute-value test.",
+      "scope_and_credit": "This criterion expresses perfect transfer for the real oriented-graph evolution in Chan et al. It applies to the full walk at the stated time.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Time zero contributes no witness. The source is included if a positive return satisfies the same test. Chan et al. S1.p3 gives a positive return in the presence of transfer to a different vertex.",
+      "clause": "complete-positive-time-class",
+      "conclusion": "Membership in the filtered finset is equivalent to positive-time perfect state transfer from the source to that vertex.",
+      "definitions": "The complete class is all vertices that pass the source-column transfer test at some real time satisfying the strict positivity inequality.",
+      "dependencies": "The clause uses the finite universe and filter, the column criterion, and the complete-class definition of Chan et al. S1.p3.",
+      "hypotheses": "The same graph and source are used for every tested destination. A time witness must satisfy both 0 < t and the exact modulus equation.",
+      "nonvacuity": "The periodic source in Song's construction returns in positive time. The other five destinations also admit positive representatives of their complete transfer times.",
+      "quantifiers": "The filter tests every b in Fin n. The existential time is inside the function of b, so each destination may choose its own strictly positive time.",
+      "scope_and_credit": "Chan et al. define the positive-time class in S1.p3. Song uses all real times in Section 2 and supplies a positive source period for the cited witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A class of size five or seven fails the equality. The source is among the six whenever it admits a positive return.",
+      "clause": "class-cardinality",
+      "conclusion": "Exactly six vertices satisfy the positive-time transfer predicate. The equality both supplies six destinations and excludes any additional qualifying vertex.",
+      "definitions": "The cardinality is taken on the filtered set of all destinations, with each vertex counted once regardless of the number of possible transfer times.",
+      "dependencies": "Exactness uses the full finite filter. Song's real-time and positive-time classes agree at the periodic witness by shifting each time by sufficiently many periods.",
+      "hypotheses": "The cardinality conjunct applies after the adjacency and positive-time transfer conditions are interpreted on the same finite witness.",
+      "nonvacuity": "Song Corollary 7.2, first row, gives six destinations as a complete class. The positive vertex period supplies positive transfer times for all six.",
+      "quantifiers": "One graph and one source are required to have a complete class whose finite cardinality is exactly six.",
+      "scope_and_credit": "The size six is the exact size asked for in Chan et al. Section 1. Song Corollary 7.2 proves existence, and Song Question 3 separately asks for the minimum order.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "db72981483876c7de5d2ba05dab97650e1da2795648b9574b881f2cd9fd67b46",
+  "repository": "lean4human/L4H-20261210-164738-C11D-ChanPantangiRazafimahatratraSinSixVertexPSTClass",
+  "reviewer_operation": "site-review-Bn8p0yVAv8joNnIbwWbJwqSRFzuy-JxCyDHOGvYFWQM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Chan et al. arXiv:2510.09873v2 Section 1 first fixes the directed skew adjacency, real walk, and full positive-time destination class, then asks whether an oriented graph has MST on a set of size six. The frozen README makes those definitions explicit. The Lean target quantifies a finite unweighted orientation and a source, checks the target row of the source column of the real exponential for each vertex at its own positive time, and imposes exact cardinality six. Theorem 4.1 concerns the solvable normal Cayley subclass. Song arXiv:2610.08333v1 Corollary 7.2 gives the affirmative written resolution with a periodic source, allowing each real transfer time to be shifted by an integer multiple of the positive source period.",
+  "source_digest": "0934009bd0167796dc4679eeb1d2c90223197ff87ec50b33c6ed56a426e4e1c7",
+  "target_id": "proposition"
+}
